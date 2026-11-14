@@ -3,9 +3,11 @@ org.matrix.msc2762.receive.event:io.element.call.encryption_keys
 org.matrix.msc2762.receive.event:io.element.call.reaction
 org.matrix.msc2762.receive.event:m.reaction
 org.matrix.msc2762.receive.event:m.room.redaction
+org.matrix.msc2762.receive.event:m.rtc.member
 org.matrix.msc2762.receive.event:org.matrix.msc4143.rtc.member
 org.matrix.msc2762.receive.event:org.matrix.msc4310.rtc.decline
 org.matrix.msc2762.receive.event:org.matrix.rageshake_request
+org.matrix.msc2762.receive.state_event:io.element.functional_members
 org.matrix.msc2762.receive.state_event:m.room.create
 org.matrix.msc2762.receive.state_event:m.room.encryption
 org.matrix.msc2762.receive.state_event:m.room.member
@@ -15,6 +17,7 @@ org.matrix.msc2762.send.event:io.element.call.encryption_keys
 org.matrix.msc2762.send.event:io.element.call.reaction
 org.matrix.msc2762.send.event:m.reaction
 org.matrix.msc2762.send.event:m.room.redaction
+org.matrix.msc2762.send.event:m.rtc.member
 org.matrix.msc2762.send.event:org.matrix.msc4075.call.notify
 org.matrix.msc2762.send.event:org.matrix.msc4075.rtc.notification
 org.matrix.msc2762.send.event:org.matrix.msc4143.rtc.member
@@ -34,6 +37,7 @@ org.matrix.msc3819.receive.to_device:m.call.reject
 org.matrix.msc3819.receive.to_device:m.call.replaces
 org.matrix.msc3819.receive.to_device:m.call.sdp_stream_metadata_changed
 org.matrix.msc3819.receive.to_device:m.call.select_answer
+org.matrix.msc3819.receive.to_device:m.rtc.encryption_key
 org.matrix.msc3819.receive.to_device:org.matrix.call.sdp_stream_metadata_changed
 org.matrix.msc3819.send.to_device:io.element.call.encryption_keys
 org.matrix.msc3819.send.to_device:m.call.answer
@@ -45,6 +49,7 @@ org.matrix.msc3819.send.to_device:m.call.reject
 org.matrix.msc3819.send.to_device:m.call.replaces
 org.matrix.msc3819.send.to_device:m.call.sdp_stream_metadata_changed
 org.matrix.msc3819.send.to_device:m.call.select_answer
+org.matrix.msc3819.send.to_device:m.rtc.encryption_key
 org.matrix.msc3819.send.to_device:org.matrix.call.sdp_stream_metadata_changed
 org.matrix.msc4039.download_file
 org.matrix.msc4157.send.delayed_event
@@ -52,3 +57,5 @@ org.matrix.msc4157.update_delayed_event
 org.matrix.msc4407.receive.sticky_event
 org.matrix.msc4407.send.sticky_event
 org.matrix.msc4515.rtc_transports
+org.matrix.msc4533.rtc_livekit_delegate_delayed_leave
+org.matrix.msc4533.rtc_livekit_get_token
