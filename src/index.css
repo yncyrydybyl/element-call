@@ -27,6 +27,13 @@ and their fonts, where a host embedding the component supplies its own. The
 
 body {
   background-color: var(--cpd-color-bg-canvas-default);
+  /* London from the rooftops, darkened so the UI stays legible */
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.7)),
+    url("/london-rooftops.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--cpd-color-text-primary);
   color-scheme: dark;
   margin: 0;
@@ -64,4 +71,15 @@ body,
 #root > [data-overlay-container] {
   position: relative;
   height: 100%;
+}
+
+/* Attribution required by the background photo's CC BY-SA 2.0 licence */
+body::after {
+  content: "Photo: “City of London from Peckham” by Ewan-M, CC BY-SA 2.0";
+  position: fixed;
+  right: 8px;
+  bottom: 4px;
+  font-size: 10px;
+  color: rgb(255 255 255 / 0.5);
+  pointer-events: none;
 }

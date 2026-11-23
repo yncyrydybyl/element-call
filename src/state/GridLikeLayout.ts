@@ -11,6 +11,7 @@ import { type FloatingTile } from "./FloatingTile.ts";
 
 export type GridLikeLayoutType =
   | "grid"
+  | "freedom"
   | "spotlight-landscape"
   | "spotlight-portrait";
 

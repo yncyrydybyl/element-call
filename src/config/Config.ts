@@ -56,11 +56,20 @@ export class Config {
         fetchTarget = "config.json";
       }
 
-      Config.internalInstance.initPromise = downloadConfig(fetchTarget).then(
-        (config) => {
+      Config.internalInstance.initPromise = downloadConfig(fetchTarget)
+        .then((config) => {
           internalInstance.config = resolveConfig(config);
-        },
-      );
+        })
+        .then(async () => {
+          const remote = remoteServerName(internalInstance.config!);
+          if (remote) {
+            const { baseUrl } = await fetchWellKnown(remote);
+            internalInstance.remoteHomeserver = {
+              baseUrl: baseUrl ?? `https://${remote}`,
+              serverName: remote,
+            };
+          }
+        });
     }
     return Config.internalInstance.initPromise;
   }
@@ -102,6 +111,7 @@ export class Config {
   public static defaultHomeserverUrl(): string | undefined {
     return (
       getUrlParams().homeserver ??
+      Config.internalInstance?.remoteHomeserver?.baseUrl ??
       Config.get().default_server_config?.["m.homeserver"].base_url
     );
   }
@@ -112,10 +122,25 @@ export class Config {
       const url = new URL(homeserver);
       return url.hostname;
     }
-    return Config.get().default_server_config?.["m.homeserver"].server_name;
+    return (
+      Config.internalInstance?.remoteHomeserver?.serverName ??
+      Config.get().default_server_config?.["m.homeserver"].server_name
+    );
+  }
+
+  /**
+   * Whether this page is joining a call hosted on a homeserver other than the
+   * configured one, so that its guest session must be kept apart.
+   */
+  public static isRemoteHomeserver(): boolean {
+    return (
+      Config.defaultServerName() !==
+      Config.get().default_server_config?.["m.homeserver"].server_name
+    );
   }
 
   public config?: ResolvedConfigOptions;
+  private remoteHomeserver?: { baseUrl: string; serverName: string };
   private initPromise?: Promise<void>;
 }
 
@@ -137,6 +162,44 @@ export function validateConfig(config: ConfigOptions): ConfigOptions {
     delete config.matrix_rtc_mode;
   }
   return config;
+}
+
+/**
+ * A link copied from another Element Call deployment (e.g. call.element.io)
+ * carries a room ID on that deployment's homeserver. Rather than requiring a
+ * `homeserver` URL param, the guest registers on the server in the room ID's
+ * server part, so that it can join the room.
+ */
+function remoteServerName(config: ResolvedConfigOptions): string | undefined {
+  const params = getUrlParams();
+  if (params.isWidget || params.homeserver) return undefined;
+  const serverName = params.roomId?.split(":").slice(1).join(":");
+  return serverName &&
+    serverName !== config.default_server_config?.["m.homeserver"].server_name
+    ? serverName
+    : undefined;
+}
+
+interface WellKnown {
+  baseUrl?: string;
+}
+
+async function fetchWellKnown(serverName: string): Promise<WellKnown> {
+  try {
+    const response = await fetch(
+      `https://${serverName}/.well-known/matrix/client`,
+    );
+    if (isFailure(response)) return {};
+    const wellKnown = await response.json();
+    const baseUrl = wellKnown?.["m.homeserver"]?.base_url;
+    return {
+      baseUrl:
+        typeof baseUrl === "string" ? baseUrl.replace(/\/+$/, "") : undefined,
+    };
+  } catch (e) {
+    logger.warn(`Homeserver discovery for ${serverName} failed`, e);
+    return {};
+  }
 }
 
 async function downloadConfig(fetchTarget: string): Promise<ConfigOptions> {

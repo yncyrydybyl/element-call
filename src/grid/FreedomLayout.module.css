@@ -1,0 +1,142 @@
+/*
+Copyright 2026 New Vector Ltd.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
+Please see LICENSE in the repository root for full details.
+*/
+
+.fixed,
+.scrolling {
+  block-size: 100%;
+}
+
+.fixed {
+  position: relative;
+}
+
+.scrolling {
+  display: flex;
+  flex-direction: column;
+  /* "safe" keeps a full size tile from being pushed off the top when the
+  tiles below it overflow */
+  justify-content: safe center;
+  gap: var(--gap);
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cpd-space-2x);
+  padding-block-end: var(--cpd-space-2x);
+  border-radius: var(--cpd-space-6x);
+  border: 2px dashed transparent;
+  transition:
+    border-color ease 0.15s,
+    background-color ease 0.15s;
+}
+
+/* The arranged area marks out the space it takes up */
+.area[data-area="arranged"] {
+  border-color: rgb(255 255 255 / 0.15);
+}
+
+.caption {
+  margin: 0;
+  block-size: 20px;
+  padding-inline: var(--cpd-space-4x);
+  padding-block-start: var(--cpd-space-2x);
+  font: var(--cpd-font-body-sm-semibold);
+  color: var(--cpd-color-text-secondary);
+}
+
+.hint {
+  margin: 0;
+  block-size: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--cpd-font-body-md-regular);
+  color: var(--cpd-color-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--unit-width));
+  grid-auto-rows: var(--unit-height);
+  /* Let small tiles flow into the holes that big tiles leave behind */
+  grid-auto-flow: dense;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.grid:empty,
+.icons:empty {
+  display: none;
+}
+
+.grid:has(> .slot[data-size="full"]) {
+  grid-template-rows: var(--full-height);
+}
+
+.grid > .slot[data-size="normal"] {
+  grid-column: span var(--normal-span);
+  grid-row: span var(--normal-span);
+}
+
+.grid > .slot[data-size="double"] {
+  grid-column: span var(--double-span);
+  grid-row: span var(--double-span);
+}
+
+.grid > .slot[data-size="triple"] {
+  grid-column: span var(--triple-span);
+  grid-row: span var(--triple-span);
+}
+
+/* Fills the whole call area, with the other tiles scrolling below it */
+.grid > .slot[data-size="full"] {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  inline-size: var(--full-width);
+  justify-self: center;
+}
+
+/* People without video, as small icons */
+.icons > .slot {
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+/* Where the dragged tile will land: a slot */
+.slot[data-drop-target] {
+  /* Above every tile, including the dragged one (z-index 2), which usually
+  covers the slot it is about to land in */
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 3px dashed var(--cpd-color-border-accent);
+  border-radius: var(--cpd-space-6x);
+  background: color-mix(
+    in srgb,
+    var(--cpd-color-bg-accent-rest) 25%,
+    transparent
+  );
+}
+
+/* Where the dragged tile will land: a whole area */
+.area[data-drop-target] {
+  border-color: var(--cpd-color-border-accent);
+  background: color-mix(
+    in srgb,
+    var(--cpd-color-bg-accent-rest) 15%,
+    transparent
+  );
+}

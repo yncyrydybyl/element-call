@@ -55,6 +55,7 @@ import {
 } from "@element-hq/matrixrtc-sdk";
 import { E2eeType } from "../e2ee/e2eeType";
 import { makeGridLayout } from "../grid/GridLayout";
+import { makeFreedomLayout } from "../grid/FreedomLayout";
 import { type CallLayoutOutputs } from "../grid/CallLayout";
 import { makeOneOnOneDesktopLayout } from "../grid/OneOnOneDesktopLayout";
 import { makeOneOnOneMobileLayout } from "../grid/OneOnOneMobileLayout";
@@ -582,6 +583,7 @@ export const InCallView: FC<InCallViewProps> = ({
     const inputs = { minBounds$: gridBounds$ };
     return {
       grid: makeGridLayout(inputs),
+      freedom: makeFreedomLayout(inputs),
       "spotlight-landscape": makeSpotlightLandscapeLayout(inputs),
       "spotlight-portrait": makeSpotlightPortraitLayout(inputs),
       "spotlight-expanded": makeSpotlightExpandedLayout(inputs),

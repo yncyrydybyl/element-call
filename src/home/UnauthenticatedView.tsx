@@ -31,6 +31,7 @@ import commonStyles from "./common.module.css";
 import { generateRandomName } from "../auth/generateRandomName";
 import { AnalyticsNotice } from "../analytics/AnalyticsNotice";
 import { Config } from "../config/Config";
+import { JoinByLinkForm } from "./JoinByLinkForm";
 import { E2eeType } from "../e2ee/e2eeType";
 import { useOptInAnalytics } from "../settings/settings";
 import { ExternalLink, Link } from "../button/Link";
@@ -211,6 +212,7 @@ export const UnauthenticatedView: FC = () => {
             </Button>
             <div id={recaptchaId} />
           </Form>
+          <JoinByLinkForm />
         </main>
         <footer className={styles.footer}>
           <Text className={styles.mobileLoginLink}>

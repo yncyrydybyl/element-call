@@ -209,6 +209,30 @@ describe("computeLayoutMedia", () => {
     });
   });
 
+  it("uses the freedom layout in normal windows, even one-on-one", () => {
+    expect(layout({ layoutMode: "freedom" })).toEqual({
+      type: "freedom",
+      edgeToEdge: false,
+      spotlight: undefined,
+      grid: base.grid,
+    });
+    expect(
+      layout({
+        layoutMode: "freedom",
+        oneOnOne: { local, remote: alice },
+      }).type,
+    ).toBe("freedom");
+    expect(
+      layout({ layoutMode: "freedom", spotlight: [screenShare] }).spotlight,
+    ).toEqual([screenShare]);
+  });
+
+  it("treats freedom as grid in flat windows", () => {
+    expect(
+      layout({ windowMode: "flat", layoutMode: "freedom" }),
+    ).toMatchObject({ type: "spotlight-landscape", edgeToEdge: true });
+  });
+
   it("uses the PiP layout, edge to edge except on desktop", () => {
     expect(layout({ windowMode: "pip" })).toEqual({
       type: "pip",

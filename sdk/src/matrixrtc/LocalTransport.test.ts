@@ -5,9 +5,11 @@ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
 Please see LICENSE in the repository root for full details.
 */
 
+import { type IClientWellKnown } from "matrix-js-sdk";
+import { AutoDiscovery } from "matrix-js-sdk/lib/autodiscovery";
 import { logger } from "matrix-js-sdk/lib/logger";
 import { type Transport } from "matrix-js-sdk/lib/matrixrtc";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { MatrixRTCTransportMissingError } from "../errors";
 import { discoverLocalTransport } from "./LocalTransport";
@@ -42,6 +44,11 @@ function fromBackends(
 }
 
 describe("discoverLocalTransport", () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.spyOn(AutoDiscovery, "getRawClientConfig").mockResolvedValue({});
+  });
+
   it("takes the transport the host names without asking the homeserver", async () => {
     const c = client([homeserverTransport]);
 
@@ -79,6 +86,28 @@ describe("discoverLocalTransport", () => {
         logger,
       ),
     ).resolves.toEqual(hostTransport);
+  });
+
+  it("takes the homeserver's .well-known transport where its transports endpoint has none", async () => {
+    const wellKnownTransport: Transport = {
+      type: "livekit",
+      livekit_service_url: "https://well-known.example.org",
+    };
+    vi.spyOn(AutoDiscovery, "getRawClientConfig").mockResolvedValue({
+      "org.matrix.msc4143.rtc_foci": [wellKnownTransport],
+    } as IClientWellKnown);
+    const backends = fromBackends(bobsTransport);
+
+    await expect(
+      discoverLocalTransport(
+        client([]),
+        ["m.livekit", "livekit"],
+        { fallbackTransport: hostTransport },
+        backends,
+        logger,
+      ),
+    ).resolves.toEqual(wellKnownTransport);
+    expect(backends).not.toHaveBeenCalled();
   });
 
   it("prefers a local transport over the backends' without asking them", async () => {

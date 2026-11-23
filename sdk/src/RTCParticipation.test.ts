@@ -6,6 +6,7 @@ Please see LICENSE in the repository root for full details.
 */
 
 import { type MatrixClient, type Room, SyncState } from "matrix-js-sdk";
+import { AutoDiscovery } from "matrix-js-sdk/lib/autodiscovery";
 import { logger } from "matrix-js-sdk/lib/logger";
 import {
   type CallMembership,
@@ -15,7 +16,7 @@ import {
   type UnstableLivekitTransport,
 } from "matrix-js-sdk/lib/matrixrtc";
 import { BehaviorSubject, EMPTY, Subject } from "rxjs";
-import { describe, expect, it, type Mock, vi } from "vitest";
+import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import {
   type DataMessage,
@@ -220,6 +221,11 @@ function setup(
 }
 
 describe("createRTCParticipation", () => {
+  beforeEach(() => {
+    // Never reach the network for the homeserver's .well-known
+    vi.spyOn(AutoDiscovery, "getRawClientConfig").mockResolvedValue({});
+  });
+
   it("joins the session once the transport is prepared, and is connected once the media is", async () => {
     const { participation, join, fake, states } = setup();
     expect(states).toEqual([{ kind: "waitingForTransport" }]);

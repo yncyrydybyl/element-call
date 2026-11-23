@@ -1299,6 +1299,7 @@ export function createCallViewModel$(
           let overflowing = false;
           switch (media.type) {
             case "grid":
+            case "freedom":
             case "spotlight-landscape":
             case "spotlight-portrait":
               [layout, newTiles] = gridLikeLayout(

@@ -158,6 +158,21 @@ In the example above Matrix clients do discover a focus of type `livekit` which
 points them to a [MatrixRTC Authorization Service](https://github.com/element-hq/lk-jwt-service)
 via `livekit_service_url`.
 
+If the homeserver does not serve that endpoint, or it lists no transport Element
+Call can use, Element Call falls back to the legacy
+`org.matrix.msc4143.rtc_foci` list in the homeserver's
+`.well-known/matrix/client`, and only then to `livekit_service_url` from its own
+config:
+
+```json
+"org.matrix.msc4143.rtc_foci": [
+  {
+    "type": "livekit",
+    "livekit_service_url": "https://matrix-rtc.example.com/livekit/jwt"
+  }
+]
+```
+
 ### Backend Selection
 
 - Each call participant proposes their discovered MatrixRTC transport from

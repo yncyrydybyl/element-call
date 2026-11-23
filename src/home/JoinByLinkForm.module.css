@@ -1,0 +1,31 @@
+/*
+Copyright 2026 New Vector Ltd.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
+Please see LICENSE in the repository root for full details.
+*/
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cpd-space-2x);
+  margin-block-start: var(--cpd-space-10x);
+  padding: var(--cpd-space-6x);
+  max-inline-size: 360px;
+  border-radius: var(--cpd-space-4x);
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.description {
+  text-align: center;
+  color: var(--cpd-color-text-secondary);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cpd-space-4x);
+  inline-size: 100%;
+}

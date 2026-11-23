@@ -1,0 +1,87 @@
+apiVersion: image.openshift.io/v1
+kind: ImageStream
+metadata:
+  name: ccall
+---
+apiVersion: build.openshift.io/v1
+kind: BuildConfig
+metadata:
+  name: ccall
+spec:
+  source:
+    type: Binary
+  strategy:
+    type: Docker
+    dockerStrategy:
+      dockerfilePath: deploy/astra/Dockerfile
+  output:
+    to:
+      kind: ImageStreamTag
+      name: ccall:latest
+  resources:
+    requests:
+      cpu: "2"
+      memory: 6Gi
+    limits:
+      memory: 12Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ccall
+  annotations:
+    image.openshift.io/triggers: '[{"from":{"kind":"ImageStreamTag","name":"ccall:latest"},"fieldPath":"spec.template.spec.containers[?(@.name==\"ccall\")].image"}]'
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ccall
+  template:
+    metadata:
+      labels:
+        app: ccall
+    spec:
+      containers:
+        - name: ccall
+          image: ccall:latest
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /config.json
+              port: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ccall
+spec:
+  selector:
+    app: ccall
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: ccall
+  annotations:
+    cert-manager.io/issuer-kind: ClusterIssuer
+    cert-manager.io/issuer-name: letsencrypt
+spec:
+  host: ccall.datanauten.de
+  to:
+    kind: Service
+    name: ccall
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

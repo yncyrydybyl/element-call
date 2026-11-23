@@ -89,8 +89,9 @@ export interface ConfigOptions {
   livekit?: {
     /**
      * The link to the service that returns a livekit url and token to use it.
-     * This is a fallback link in case the homeserver in use does not advertise
-     * a livekit service url over the transports endpoint.
+     * This is a fallback link in case the homeserver in use advertises a
+     * livekit service url neither over the transports endpoint nor in the
+     * legacy `org.matrix.msc4143.rtc_foci` key of its client .well-known.
      *
      * @deprecated Homeservers should advertise available transports over the
      *   /_matrix/client/unstable/org.matrix.msc4143/rtc/transports endpoint

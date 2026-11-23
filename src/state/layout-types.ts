@@ -32,6 +32,13 @@ export interface GridLayoutMedia {
   grid: UserMediaViewModel[];
 }
 
+export interface FreedomLayoutMedia {
+  type: "freedom";
+  edgeToEdge: false;
+  spotlight?: MediaViewModel[];
+  grid: UserMediaViewModel[];
+}
+
 export interface SpotlightLandscapeLayoutMedia {
   type: "spotlight-landscape";
   edgeToEdge: boolean;
@@ -75,6 +82,7 @@ export interface PipLayoutMedia {
 
 export type LayoutMedia =
   | GridLayoutMedia
+  | FreedomLayoutMedia
   | SpotlightLandscapeLayoutMedia
   | SpotlightPortraitLayoutMedia
   | SpotlightExpandedLayoutMedia
@@ -114,6 +122,13 @@ export type DragCallback = (drag: Drag) => void;
 
 export interface GridLayout {
   type: "grid";
+  spotlight?: FloatingTile & { vm: SpotlightTileViewModel };
+  grid: GridTileViewModel[];
+  setVisibleTiles: (value: number) => void;
+}
+
+export interface FreedomLayout {
+  type: "freedom";
   spotlight?: FloatingTile & { vm: SpotlightTileViewModel };
   grid: GridTileViewModel[];
   setVisibleTiles: (value: number) => void;
@@ -162,6 +177,7 @@ export interface PipLayout {
  */
 export type Layout =
   | GridLayout
+  | FreedomLayout
   | SpotlightLandscapeLayout
   | SpotlightPortraitLayout
   | SpotlightExpandedLayout

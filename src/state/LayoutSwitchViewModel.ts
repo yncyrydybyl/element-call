@@ -18,7 +18,11 @@ import { type WindowMode } from "./layout-types.ts";
 import { constant, type Behavior } from "./Behavior.ts";
 import { type ObservableScope } from "./ObservableScope.ts";
 
-export type LayoutMode = "spotlight" | "grid";
+/**
+ * "freedom" is a grid in which the user arranges the tiles themselves: drag a
+ * tile to move it, click it to cycle its size from icon up to full screen.
+ */
+export type LayoutMode = "spotlight" | "grid" | "freedom";
 
 export interface LayoutSwitchViewModel {
   /**

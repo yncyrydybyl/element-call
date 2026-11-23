@@ -28,6 +28,7 @@ import {
 import { useGroupCallRooms } from "./useGroupCallRooms";
 import { Header, HeaderLogo, LeftNav, RightNav } from "../Header";
 import commonStyles from "./common.module.css";
+import { JoinByLinkForm } from "./JoinByLinkForm";
 import styles from "./RegisteredView.module.css";
 import { FieldRow, InputField, ErrorMessage } from "../input/Input";
 import { CallList } from "./CallList";
@@ -165,6 +166,7 @@ export const RegisteredView: FC<Props> = ({ client }) => {
               </FieldRow>
             )}
           </Form>
+          <JoinByLinkForm />
           {recentRooms.length > 0 && (
             <CallList rooms={recentRooms} client={client} />
           )}

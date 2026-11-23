@@ -29,6 +29,7 @@ import {
 } from "./analytics/PosthogAnalytics";
 import { useEventTarget } from "./useEvents";
 import { OpenElsewhereError } from "./RichError";
+import { Config } from "./config/Config";
 
 declare global {
   interface Window {
@@ -397,11 +398,17 @@ export interface Session {
   tempPassword?: string;
 }
 
-const clearSession = (): void => localStorage.removeItem("matrix-auth-store");
+// A guest on a remote homeserver gets a session of its own, so that joining a
+// call elsewhere neither reuses nor discards the session on the configured one.
+const sessionKey = (): string =>
+  Config.isRemoteHomeserver()
+    ? `matrix-auth-store:${Config.defaultServerName()}`
+    : "matrix-auth-store";
+const clearSession = (): void => localStorage.removeItem(sessionKey());
 const saveSession = (s: Session): void =>
-  localStorage.setItem("matrix-auth-store", JSON.stringify(s));
+  localStorage.setItem(sessionKey(), JSON.stringify(s));
 const loadSession = (): Session | undefined => {
-  const data = localStorage.getItem("matrix-auth-store");
+  const data = localStorage.getItem(sessionKey());
   if (!data) {
     return undefined;
   }

@@ -40,6 +40,7 @@
     "reconnect_button": "Reconnect",
     "survey_prompt": "How did it go?"
   },
+  "call_link_invalid": "This link does not point to a call",
   "call_name": "Name of call",
   "common": {
     "analytics": "Analytics",
@@ -153,11 +154,19 @@
     "link_copied_toast": "Link copied to clipboard",
     "title": "Invite to this call"
   },
+  "join_by_link_button": "Join call",
+  "join_by_link_description": "Paste a link to an Element Call call, such as one from call.element.io. You will join it on the server it is hosted on.",
+  "join_by_link_heading": "Join a call from a link",
+  "join_by_link_label": "Element Call link",
   "join_existing_call_modal": {
     "join_button": "Yes, join call",
     "text": "This call already exists, would you like to join?",
     "title": "Join existing call?"
   },
+  "layout_freedom_arranged": "Arranged",
+  "layout_freedom_arranged_hint": "Drag tiles here to place them yourself",
+  "layout_freedom_auto": "By arrival and activity",
+  "layout_freedom_label": "Freedom: drag tiles to move them, click to resize",
   "layout_grid_label": "Grid",
   "layout_spotlight_label": "Spotlight",
   "layout_switch_label": "Layout",

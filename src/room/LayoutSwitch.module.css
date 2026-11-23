@@ -1,0 +1,17 @@
+/*
+Copyright 2026 New Vector Ltd.
+
+SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Element-Commercial
+Please see LICENSE in the repository root for full details.
+*/
+
+.layoutSwitch {
+  display: flex;
+  align-items: center;
+  gap: var(--cpd-space-3x);
+}
+
+.freedom.active {
+  background: var(--cpd-color-bg-action-primary-rest);
+  color: var(--cpd-color-icon-on-solid-primary);
+}

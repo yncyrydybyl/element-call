@@ -15,7 +15,8 @@ import { TransportAutoDiscovery } from "./TransportAutoDiscovery";
 
 /**
  * The transport the local member advertises: the one the host names, else the
- * homeserver's first of the most preferred type the backend serves, else the
+ * homeserver's first of the most preferred type the backend serves (from the
+ * transports endpoint, else its legacy `.well-known` rtc_foci), else the
  * host's fallback, else the first the backends can provide, which are asked
  * only then.
  *

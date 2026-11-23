@@ -55,6 +55,7 @@ interface Tile<Model> {
   id: string;
   model: Model;
   onDrag: DragCallback | undefined;
+  onTap: (() => void) | undefined;
 }
 
 type PlacedTile<Model> = Tile<Model> & Rect;
@@ -91,6 +92,11 @@ export interface SlotProps<Model> extends Omit<
   id: string;
   model: Model;
   onDrag?: DragCallback;
+  /**
+   * Called when the tile is tapped or clicked (but not when a button or other
+   * control inside the tile is). Only takes effect for draggable tiles.
+   */
+  onTap?: () => void;
   style?: CSSProperties;
   className?: string;
 }
@@ -103,7 +109,7 @@ interface Offset {
 /**
  * Gets the offset of one element relative to an ancestor.
  */
-function offset(element: HTMLElement, relativeTo: Element): Offset {
+export function offset(element: HTMLElement, relativeTo: Element): Offset {
   if (
     !(element.offsetParent instanceof HTMLElement) ||
     element.offsetParent === relativeTo
@@ -273,13 +279,21 @@ export function Grid<
 
   const Slot: FC<SlotProps<TileModel>> = useMemo(
     () =>
-      function Slot({ id, model, onDrag, style, className, ...props }) {
+      function Slot({
+        id,
+        model,
+        onDrag,
+        onTap,
+        style,
+        className,
+        ...props
+      }) {
         const ref = useRef<HTMLDivElement | null>(null);
 
         useEffect(() => {
-          tiles.set(id, { id, model, onDrag });
+          tiles.set(id, { id, model, onDrag, onTap });
           return (): void => void tiles.delete(id);
-        }, [id, model, onDrag]);
+        }, [id, model, onDrag, onTap]);
 
         return (
           <div
@@ -477,9 +491,21 @@ export function Grid<
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       last,
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      event,
     }: Parameters<Handler<"drag", EventTypes["drag"]>>[0],
   ): void => {
-    if (!tap) {
+    if (tap) {
+      // Taps arrive through the drag gesture (filterTaps). Ignore taps on
+      // controls inside the tile, such as its menu or camera buttons.
+      const target = (event as Event | undefined)?.target;
+      if (
+        !(target instanceof Element) ||
+        !target.closest("button, a, input, select, textarea, [role='menu']")
+      )
+        tiles.get(tileId)?.onTap?.();
+    } else {
       const tileController = springRef.current.find(
         (c) => (c.item as Tile<TileModel>).id === tileId,
       )!;

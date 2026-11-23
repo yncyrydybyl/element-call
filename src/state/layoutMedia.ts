@@ -7,6 +7,7 @@ Please see LICENSE in the repository root for full details.
 
 import { type LayoutMode } from "./LayoutSwitchViewModel.ts";
 import {
+  type FreedomLayoutMedia,
   type GridLayoutMedia,
   type LayoutMedia,
   type OneOnOneDesktopLayoutMedia,
@@ -120,6 +121,8 @@ export function computeLayoutMedia({
 }: LayoutMediaInputs): LayoutMedia {
   switch (windowMode) {
     case "normal":
+      if (layoutMode === "freedom")
+        return freedomLayoutMedia(spotlight, grid);
       if (layoutMode === "grid")
         return oneOnOne === null
           ? gridLayoutMedia(spotlight, grid)
@@ -138,7 +141,7 @@ export function computeLayoutMedia({
         return oneOnOneMobileLayoutMedia(oneOnOne, localVideoEnabled);
       // Yes, grid mode actually gets you a "spotlight" layout in this window
       // mode.
-      return layoutMode === "grid"
+      return layoutMode !== "spotlight"
         ? spotlightLandscapeLayoutMedia(true, spotlight, grid)
         : spotlightExpandedLayoutMedia(true, spotlight, pip);
     case "pip":
@@ -160,6 +163,13 @@ function gridLayoutMedia(
     spotlight: hasScreenShare(spotlight) ? spotlight : undefined,
     grid,
   };
+}
+
+function freedomLayoutMedia(
+  spotlight: MediaViewModel[],
+  grid: UserMediaViewModel[],
+): FreedomLayoutMedia {
+  return { ...gridLayoutMedia(spotlight, grid), type: "freedom" };
 }
 
 function oneOnOneDesktopLayoutMedia(

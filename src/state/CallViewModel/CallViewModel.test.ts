@@ -152,8 +152,15 @@ export interface PipLayoutSummary {
   spotlight: string[];
 }
 
+export interface FreedomLayoutSummary {
+  type: "freedom";
+  spotlight?: string[];
+  grid: string[];
+}
+
 export type LayoutSummary =
   | GridLayoutSummary
+  | FreedomLayoutSummary
   | SpotlightLandscapeLayoutSummary
   | SpotlightPortraitLayoutSummary
   | SpotlightExpandedLayoutSummary
@@ -166,6 +173,7 @@ function summarizeLayout$(l$: Observable<Layout>): Observable<LayoutSummary> {
     switchMap((l) => {
       switch (l.type) {
         case "grid":
+        case "freedom":
           return combineLatest(
             [
               l.spotlight?.vm.media$ ?? constant(undefined),
